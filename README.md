@@ -1,5 +1,7 @@
 # Holodeck
 
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://instruktlabs.com/discord)
+
 A local browser workspace for creating worlds with your coding agent, powered by Kiln.
 
 Start in a cozy cove inside the grid construct. Connect your local agent, collect references on a mood board, write a world bible, and build the world around you. Hide the cove to explore, then return to editing when you want to change something.
