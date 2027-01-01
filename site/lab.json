@@ -4,7 +4,8 @@
   "title": "Medieval Castle",
   "blurb": "A fortress holding a mountain pass: a stone bridge over a gorge to a gatehouse between round towers, a curtain wall and a keep. The B6 rebuild in progress, then the earlier B5 pass, along the same 20-second camera path.",
   "status": "In progress. B6 is a partial assembly for a showing: saved modules beside unsaved draft gate towers and keep, grey stand-ins and a river sheet floating above the gorge. A Unity build of B6 is still to come.",
-  "updated": "2026-10-28",
+  "updated": "2027-01-01",
+  "uploaded": "2026-10-28",
   "cardAlt": "The B6 castle from above the gorge: a gatehouse between two round gate towers with conical roofs, a curtain wall and a tall keep behind, a long arched stone bridge in front, and a flat green river sheet floating in the gorge.",
   "videos": [
    {"engine": "B6 in R3F (WebGPU)", "mp4": "lab/medieval-castle/b6-r3f.mp4", "poster": "lab/medieval-castle/b6-r3f.jpg", "width": 1920, "height": 1080, "caption": "B6, in progress: Holodeck's React Three Fiber viewer, captured with WebGPU. The gate towers and keep are unsaved drafts and the grey blocks are stand-ins. It also renders with WebGL2 when that is forced."},
@@ -18,7 +19,8 @@
   "title": "Firearms Through Time: Colt M4 at the range",
   "blurb": "A first-person range game whose rules run in two engines from shared fixtures. The same M4 sequence in Unreal and in the browser: aim, a semi round, a held 3-round burst, a short pull the cam remembers, inspect, reload, bursts until dry, and the empty reload.",
   "status": "In progress. Playable here: F or click fires, X takes a gun off the wall rack. Placeholder range art, Unreal still shows its test readout, and the reload is mostly below the view.",
-  "updated": "2026-11-13",
+  "updated": "2027-01-01",
+  "uploaded": "2026-11-13",
   "cardAlt": "Two first-person views of the Colt M4 aimed at a paper target on an indoor-style range: Unreal on the left, the browser on the right.",
   "videos": [
    {"engine": "Unreal", "mp4": "lab/firearms-through-time/unreal.mp4", "poster": "lab/firearms-through-time/unreal.jpg", "width": 1280, "height": 720, "caption": "Unreal Engine 5.8 editor game, recorded during the automated M4 check run (57 checks passed). The on-screen text is that run's test readout."},

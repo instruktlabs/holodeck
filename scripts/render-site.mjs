@@ -13,9 +13,9 @@ const KILN_PACKS='https://kilnstudio.tools/packs/';
 // The shelf's own pages and the date each last changed in substance (its copy, links or structured
 // data), as the sitemap's lastmod; a scene's date is its catalog `updated`. Update a date in the commit
 // that changes the page: server/site.test.mjs checks each against git history when the checkout has it.
-export const PAGES=[{path:'',updated:'2026-11-25'},{path:'about/',updated:'2026-11-25'}];
+export const PAGES=[{path:'',updated:'2027-01-01'},{path:'about/',updated:'2027-01-01'}];
 // The Lab's index, rendered from site/lab.json; each entry's page takes its catalog `updated`.
-export const LAB={path:'lab/',updated:'2026-11-25'};
+export const LAB={path:'lab/',updated:'2027-01-01'};
 // A Lab video is an H.264 MP4 of at most 8 MB with its moov box first (ffmpeg -movflags +faststart),
 // so it starts streaming at once, and a JPEG poster of the video's own size.
 export const MAX_LAB_VIDEO_BYTES=8*1000*1000;
@@ -144,7 +144,7 @@ export async function renderSite(site){
 // same size), a 1200×630 card and, optionally, a playable scene that scripts/build-site.mjs exports
 // from a bundled example at lab/<id>/play/. An entry's folder, site/lab/<id>/, holds its rendered
 // page, card.jpg and the listed media, and nothing else.
-const LAB_FIELDS=['id','title','blurb','status','updated','cardAlt','videos','scene'],VIDEO_FIELDS=['engine','mp4','poster','width','height','caption'];
+const LAB_FIELDS=['id','title','blurb','status','updated','uploaded','cardAlt','videos','scene'],VIDEO_FIELDS=['engine','mp4','poster','width','height','caption'];
 const SLUG=/^[a-z][a-z0-9-]{0,63}$/;
 const text=(value,label)=>{if(typeof value!=='string'||!value.trim())fail(`${label} needs text`);return value;};
 export async function readLab(site){
@@ -158,6 +158,7 @@ export async function readLab(site){
   for(const key of ['title','blurb','status','cardAlt'])text(entry[key],`Lab entry ${entry.id} ${key}`);
   // The playable export's page description is "Experimental: <blurb> Walk it in your browser.", at most 300 characters.
   for(const [key,max] of [['title',60],['blurb',260],['status',240],['cardAlt',300]])if(entry[key].length>max)fail(`Lab entry ${entry.id} ${key} is longer than ${max} characters`);
+  if(entry.uploaded!==undefined&&(typeof entry.uploaded!=='string'||!W3C_DATE.test(entry.uploaded)))fail('Invalid Lab video upload date');
   if(typeof entry.updated!=='string'||!W3C_DATE.test(entry.updated))fail(`Lab entry ${entry.id} needs an updated date (YYYY-MM-DD)`);
   const folder=`lab/${entry.id}/`,card=imageSize(await file(site,`${folder}card.jpg`,'Lab card'));
   if(card.width!==1200||card.height!==630)fail(`Lab entry ${entry.id} card must be 1200×630`);
@@ -230,7 +231,7 @@ const labHead=({title,description,url,image,imageAlt,data})=>`<!DOCTYPE html>
       </header>`;
 const LAB_FOOT=`
   </main>
-  <footer><div class="wrap"><span>holodeck · powered by <a href="https://kilnstudio.tools/">Kiln</a> · <a href="/about/">About and how to use</a> · <a href="/lab/">Lab</a></span><a href="https://github.com/instruktlabs/holodeck">github.com/instruktlabs/holodeck</a></div></footer>
+  <footer><div class="wrap"><span>holodeck · powered by <a href="https://kilnstudio.tools/">Kiln</a> · <a href="/about/">About and how to use</a> · <a href="/lab/">Lab</a> · <a href="https://instruktlabs.com/discord">Join the Discord</a></span><a href="https://github.com/instruktlabs/holodeck">github.com/instruktlabs/holodeck</a></div></footer>
 </body>
 </html>
 `;
@@ -283,7 +284,7 @@ function renderLab(entries){
    data:{'@context':'https://schema.org','@type':'WebPage','@id':`${url}#page`,name:entry.title,description,url,isPartOf:{'@id':`${SITE_URL}#website`},
     breadcrumb:crumbs([['Holodeck',SITE_URL],['Lab',labUrl],[entry.title,url]]),
     video:entry.videos.map(video=>({'@type':'VideoObject',name:`${entry.title}: ${video.engine}`,description:video.caption??`${entry.title}, the ${video.engine} build.`,
-     contentUrl:new URL(video.mp4,SITE_URL).href,thumbnailUrl:new URL(video.poster,SITE_URL).href,uploadDate:entry.updated,width:video.width,height:video.height}))}})+`
+     contentUrl:new URL(video.mp4,SITE_URL).href,thumbnailUrl:new URL(video.poster,SITE_URL).href,uploadDate:entry.uploaded??entry.updated,width:video.width,height:video.height}))}})+`
       <div class="hero-copy">
         <div>
           <p class="eyebrow"><a href="/lab/">Lab</a> · experimental</p>
